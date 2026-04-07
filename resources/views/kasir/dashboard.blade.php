@@ -14,10 +14,8 @@
         </div>
     </div>
 
-   <!-- Statistik Cards - Lebih Elegan & Rapi -->
 <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 30px;">
     
-    <!-- Card 1: Total Pengunjung -->
     <div style="background: white; border-radius: 20px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.02); border: 1px solid #f0f0f0;">
         <div style="display: flex; justify-content: space-between; align-items: flex-start;">
             <div>

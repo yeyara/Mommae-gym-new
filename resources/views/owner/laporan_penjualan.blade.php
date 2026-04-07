@@ -45,52 +45,72 @@
             Filter
         </button>
         
-        <button onclick="exportData()" 
+        <!-- Tombol Export -->
+<div style="display: flex; gap: 10px;">
+    <form method="POST" action="{{ route('owner.laporan.penjualan.export.excel') }}" style="display: inline;">
+        @csrf
+        <input type="hidden" name="tanggal" value="{{ request('tanggal') }}">
+        <input type="hidden" name="produk_id" value="{{ request('produk_id') }}">
+        <button type="submit" 
                 style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px;">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                 <path d="M12 3v12m0 0l-3-3m3 3l3-3M5 21h14"/>
             </svg>
-            Export Excel/PDF
+            Export Excel
         </button>
-    </div>
+    </form>
+    
+    <form method="POST" action="{{ route('owner.laporan.penjualan.export.pdf') }}" style="display: inline;">
+        @csrf
+        <input type="hidden" name="tanggal" value="{{ request('tanggal') }}">
+        <input type="hidden" name="produk_id" value="{{ request('produk_id') }}">
+        <button type="submit" 
+                style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 500; font-size: 13px;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 3v12"/>
+            </svg>
+            Export PDF
+        </button>
+    </form>
+</div>
     
     <!-- Table Produk -->
-    <div class="overflow-x-auto">
-        <table style="width: 100%; border-collapse: collapse;">
-            <thead>
-                <tr style="background: #f8fafc; border-bottom: 2px solid #e5e7eb;">
-                    <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569;">No</th>
-                    <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569;">Waktu</th>
-                    <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569;">Jumlah</th>
-                    <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569;">Produk</th>
-                    <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569;">Total</th>
-                    <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569;">Kasir</th>
-                    <th style="padding: 16px 16px; text-align: center; font-size: 13px; font-weight: 600; color: #475569;">Aksi</th>
-                  
-            </thead>
-            <tbody id="produkTable">
-                @foreach($transaksiProduk as $index => $trans)
-                <tr style="border-bottom: 1px solid #f1f5f9;">
-                    <td style="padding: 16px 16px; font-size: 14px;">{{ $index + 1 }}</td>
-                    <td style="padding: 16px 16px;">{{ \Carbon\Carbon::parse($trans->created_at)->format('d/m/Y H:i') }}</td>
-                    <td style="padding: 16px 16px;">{{ $trans->jumlah_produk }}</td>
-                    <td style="padding: 16px 16px;">{{ $trans->produk->nama_produk ?? '-' }}</td>
-                    <td style="padding: 16px 16px; font-weight: 600; color: #2563eb;">Rp {{ number_format($trans->total_harga, 0, ',', '.') }}</td>
-                    <td style="padding: 16px 16px;">{{ $trans->user->name ?? '-' }}</td>
-                    <td style="padding: 16px 16px; text-align: center;">
-                        <button onclick="detailProduk({{ $trans->id }})" 
-                                style="background: #dbeafe; color: #2563eb; border: none; border-radius: 8px; padding: 8px; cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
-                            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
-                            </svg>
-                        </button>
-                    </td>
-                 </tr>
-                @endforeach
-            </tbody>
-         </table>
-    </div>
+<div class="overflow-x-auto" style="width: 100%; margin: 0; padding: 0;">
+    <table style="width: 100%; border-collapse: collapse; table-layout: auto;">
+        <thead>
+            <tr style="background: #f8fafc; border-bottom: 2px solid #e5e7eb;">
+                <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">No</th>
+                <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">Waktu</th>
+                <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">Jumlah</th>
+                <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">Produk</th>
+                <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">Total</th>
+                <th style="padding: 16px 16px; text-align: left; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">Kasir</th>
+                <th style="padding: 16px 16px; text-align: center; font-size: 13px; font-weight: 600; color: #475569; white-space: nowrap;">Aksi</th>
+              
+        </thead>
+        <tbody id="produkTable">
+            @foreach($transaksiProduk as $index => $trans)
+            <tr style="border-bottom: 1px solid #f1f5f9;">
+                <td style="padding: 16px 16px; font-size: 14px; color: #334155; white-space: nowrap;">{{ $index + 1 }}</td>
+                <td style="padding: 16px 16px; font-size: 14px; color: #4b5563; white-space: nowrap;">{{ \Carbon\Carbon::parse($trans->created_at)->format('d/m/Y H:i') }}</td>
+                <td style="padding: 16px 16px; font-size: 14px; color: #4b5563; white-space: nowrap;">{{ $trans->jumlah_produk }}</td>
+                <td style="padding: 16px 16px; font-size: 14px; color: #4b5563; white-space: nowrap;">{{ $trans->produk->nama_produk ?? '-' }}</td>
+                <td style="padding: 16px 16px; font-size: 14px; font-weight: 600; color: #2563eb; white-space: nowrap;">Rp {{ number_format($trans->total_harga, 0, ',', '.') }}</td>
+                <td style="padding: 16px 16px; font-size: 14px; color: #4b5563; white-space: nowrap;">{{ $trans->user->name ?? '-' }}</td>
+                <td style="padding: 16px 16px; text-align: center; white-space: nowrap;">
+                    <button onclick="detailProduk({{ $trans->id }})" 
+                            style="background: #dbeafe; color: #2563eb; border: none; border-radius: 8px; padding: 8px; cursor: pointer; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center;">
+                        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                        </svg>
+                    </button>
+                </td>
+              
+            @endforeach
+        </tbody>
+    </table>
+</div>
     @if(count($transaksiProduk) == 0)
     <div style="text-align: center; padding: 40px;">
         <p style="color: #94a3b8;">Belum ada transaksi penjualan produk</p>
@@ -154,10 +174,6 @@
         else url.searchParams.delete('produk_id');
         
         window.location.href = url.toString();
-    }
-    
-    function exportData() {
-        alert('Export Excel/PDF akan segera hadir');
     }
     
     function detailProduk(id) {

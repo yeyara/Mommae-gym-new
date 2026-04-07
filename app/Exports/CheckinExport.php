@@ -4,10 +4,8 @@ namespace App\Exports;
 
 use App\Models\Checkin;
 use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
 
-class CheckinExport implements FromCollection, WithHeadings, WithMapping
+class CheckinExport implements FromCollection
 {
     protected $tanggal;
 
@@ -18,40 +16,28 @@ class CheckinExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        return Checkin::with('member')
+        $data = Checkin::with('member')
             ->when($this->tanggal, function($query) {
                 return $query->whereDate('tgl_masuk', $this->tanggal);
             })
             ->latest()
-            ->get();
-    }
-
-    public function headings(): array
-    {
-        return [
-            'No',
-            'Tanggal',
-            'Waktu',
-            'Nama Member',
-            'No HP',
-            'Status',
-            'Keterangan'
+            ->get()
+            ->map(function($item, $index) {
+                return [
+                    $index + 1,
+                    $item->tgl_masuk->format('d/m/Y'),
+                    $item->tgl_masuk->format('H:i:s'),
+                    $item->nama_member,
+                    $item->no_hp,
+                    $item->status_member == 'aktif' ? 'Aktif' : 'Expired',
+                    $item->keterangan
+                ];
+            });
+        
+        $header = [
+            ['No', 'Tanggal', 'Waktu', 'Nama Member', 'No HP', 'Status', 'Keterangan']
         ];
-    }
-
-    public function map($checkin): array
-    {
-        static $no = 0;
-        $no++;
-
-        return [
-            $no,
-            $checkin->tgl_masuk->format('d/m/Y'),
-            $checkin->tgl_masuk->format('H:i:s'),
-            $checkin->nama_member,
-            $checkin->no_hp,
-            $checkin->status_member == 'aktif' ? 'Aktif' : 'Expired',
-            $checkin->keterangan
-        ];
+        
+        return collect($header)->concat($data);
     }
 }

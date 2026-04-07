@@ -1,11 +1,11 @@
 @extends('layouts.owner')
 
-@section('title', 'Laporan User')
+@section('title', 'Log Aktivitas')
 
 @section('content')
 <div class="flex justify-between items-center mb-8">
     <div>
-        <h1 class="text-3xl font-bold text-gray-800">Laporan User</h1>
+        <h1 class="text-3xl font-bold text-gray-800">User</h1>
     </div>
     <div class="bg-white px-6 py-3 rounded-lg shadow-sm">
         <p class="text-gray-600 font-medium">{{ now()->format('l, d F Y') }}</p>
@@ -45,13 +45,24 @@
     </button>
     
     <!-- Tombol Export -->
-    <button onclick="exportData()" 
-            style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer; display: flex; align-items: center; gap: 6px; font-weight: 500;">
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <path d="M12 3v12m0 0l-3-3m3 3l3-3M5 21h14"/>
-        </svg>
-        Export Excel/PDF
-    </button>
+<div style="display: flex; gap: 10px;">
+    <form method="POST" action="{{ route('owner.laporan.user.export.excel') }}" style="display: inline;">
+        @csrf
+        <input type="hidden" name="tanggal" value="{{ $tanggal ?? date('Y-m-d') }}">
+        <button type="submit" 
+                style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
+            Export Excel
+        </button>
+    </form>
+    
+    <form method="POST" action="{{ route('owner.laporan.user.export.pdf') }}" style="display: inline;">
+        @csrf
+        <input type="hidden" name="tanggal" value="{{ $tanggal ?? date('Y-m-d') }}">
+        <button type="submit" 
+                style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
+            Export PDF
+        </button>
+    </form>
 </div>
 
 <!-- Card Statistik Riwayat Kasir dan Admin -->
@@ -229,20 +240,6 @@
         
         window.location.href = url.toString();
     }
-    
-    function exportData() {
-        let tanggal = document.getElementById('filterTanggal').value;
-        let role = document.getElementById('filterRole').value;
-        
-        let url = '{{ route("owner.laporan.user.export") }}';
-        let params = [];
-        
-        if (tanggal) params.push('tanggal=' + tanggal);
-        if (role) params.push('role=' + role);
-        
-        if (params.length > 0) url += '?' + params.join('&');
-        
-        window.location.href = url;
-    }
+
 </script>
 @endsection

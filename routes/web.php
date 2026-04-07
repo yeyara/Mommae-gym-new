@@ -54,6 +54,7 @@ Route::middleware(['auth'])->prefix('kasir')->name('kasir.')->group(function () 
         Route::get('/checkin', [App\Http\Controllers\Kasir\CheckinController::class, 'index'])->name('checkin');
         Route::post('/checkin', [App\Http\Controllers\Kasir\CheckinController::class, 'store'])->name('checkin.store');
         Route::get('/checkin/search', [App\Http\Controllers\Kasir\CheckinController::class, 'search'])->name('checkin.search');
+        Route::post('/membership/renew', [App\Http\Controllers\Kasir\MembershipController::class, 'renew'])->name('membership.renew');
         
 });
 
@@ -104,20 +105,24 @@ Route::middleware(['auth', 'owner'])->prefix('owner')->name('owner.')->group(fun
     Route::get('/laporan/penjualan', [App\Http\Controllers\Owner\LaporanPenjualanController::class, 'index'])->name('laporan.penjualan');
     Route::get('/laporan/penjualan/detail-membership/{id}', [App\Http\Controllers\Owner\LaporanPenjualanController::class, 'detailMembership'])->name('laporan.penjualan.detail-membership');
     Route::get('/laporan/penjualan/detail-produk/{id}', [App\Http\Controllers\Owner\LaporanPenjualanController::class, 'detailProduk'])->name('laporan.penjualan.detail-produk');
-    Route::post('/laporan/penjualan/export', [App\Http\Controllers\Owner\LaporanPenjualanController::class, 'export'])->name('laporan.penjualan.export');
+    Route::post('/laporan/penjualan/export-excel', [App\Http\Controllers\Owner\LaporanPenjualanController::class, 'exportExcel'])->name('laporan.penjualan.export.excel');
+    Route::post('/laporan/penjualan/export-pdf', [App\Http\Controllers\Owner\LaporanPenjualanController::class, 'exportPdf'])->name('laporan.penjualan.export.pdf');
     
     // Laporan Member
     Route::get('/laporan/member', [App\Http\Controllers\Owner\LaporanMemberController::class, 'index'])->name('laporan.member');
     Route::get('/laporan/member/detail/{id}', [App\Http\Controllers\Owner\LaporanMemberController::class, 'detail'])->name('laporan.member.detail');
-    Route::post('/laporan/member/export', [App\Http\Controllers\Owner\LaporanMemberController::class, 'export'])->name('laporan.member.export');
+    Route::post('/laporan/member/export-excel', [App\Http\Controllers\Owner\LaporanMemberController::class, 'exportExcel'])->name('laporan.member.export.excel');
+    Route::post('/laporan/member/export-pdf', [App\Http\Controllers\Owner\LaporanMemberController::class, 'exportPdf'])->name('laporan.member.export.pdf');
     
     // Laporan Check-in
     Route::get('/laporan/checkin', [App\Http\Controllers\Owner\LaporanCheckinController::class, 'index'])->name('laporan.checkin');
-    Route::post('/laporan/checkin/export', [App\Http\Controllers\Owner\LaporanCheckinController::class, 'export'])->name('laporan.checkin.export');
+    Route::post('/laporan/checkin/export-excel', [App\Http\Controllers\Owner\LaporanCheckinController::class, 'exportExcel'])->name('laporan.checkin.export.excel');
+    Route::post('/laporan/checkin/export-pdf', [App\Http\Controllers\Owner\LaporanCheckinController::class, 'exportPdf'])->name('laporan.checkin.export.pdf');
     
     // Laporan User (Log Aktivitas)
-    Route::get('/laporan/user', [App\Http\Controllers\Owner\LaporanUserController::class, 'index'])->name('laporan.user');
-    Route::post('/laporan/user/export', [App\Http\Controllers\Owner\LaporanUserController::class, 'export'])->name('laporan.user.export');
+    Route::get('/laporan/user', [App\Http\Controllers\Owner\LogAktivitasController::class, 'index'])->name('laporan.user');
+    Route::post('/laporan/user/export-excel', [App\Http\Controllers\Owner\LogAktivitasController::class, 'exportExcel'])->name('laporan.user.export.excel');
+    Route::post('/laporan/user/export-pdf', [App\Http\Controllers\Owner\LogAktivitasController::class, 'exportPdf'])->name('laporan.user.export.pdf');
 });
 
 require __DIR__.'/auth.php';

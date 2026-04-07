@@ -302,8 +302,20 @@ class MembershipController extends Controller
     $transaksi->status_member = 'aktif';
     $transaksi->save();
     
+    // LOG AKTIVITAS
     $this->logActivity('renew_membership', 'Perpanjang membership member: ' . $member->nama_member . ' dengan paket: ' . $paket->nama_paket);
     
-    return redirect()->route('kasir.checkin')->with('success', 'Membership berhasil diperpanjang!');
+    // Simpan data untuk pop up pembayaran (sama seperti transaksi baru)
+    session([
+        'transaksi_data' => [
+            'member' => $member,
+            'transaksis' => [$transaksi],
+            'total_bayar' => $paket->harga,
+            'tanggal' => now()
+        ]
+    ]);
+    
+    // Redirect ke halaman pembayaran
+    return redirect()->route('kasir.membership.pembayaran');
 }
 }

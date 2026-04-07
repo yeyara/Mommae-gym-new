@@ -198,6 +198,20 @@
         alert('❌ Error: ' + error.message);
     });
 }
+
+function openPerpanjangModal(id, nama, no_hp) {
+    document.getElementById('modalPerpanjang').style.display = 'flex';
+    document.getElementById('perpanjang_member_id').value = id;
+    document.getElementById('perpanjang_nama_member').value = nama;
+    document.getElementById('perpanjang_no_hp').value = no_hp;
+    document.getElementById('perpanjang_paket_id').value = '';
+    document.getElementById('perpanjang_total').value = '';
+    document.getElementById('perpanjangForm').action = "{{ route('kasir.membership.renew') }}";
+}
+
+function closePerpanjangModal() {
+    document.getElementById('modalPerpanjang').style.display = 'none';
+}
     
     function closePerpanjangModal() {
         document.getElementById('modalPerpanjang').style.display = 'none';

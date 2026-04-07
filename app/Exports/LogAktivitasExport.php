@@ -4,10 +4,8 @@ namespace App\Exports;
 
 use App\Models\AktivitasLog;
 use Maatwebsite\Excel\Concerns\FromCollection;
-use Maatwebsite\Excel\Concerns\WithHeadings;
-use Maatwebsite\Excel\Concerns\WithMapping;
 
-class LogAktivitasExport implements FromCollection, WithHeadings, WithMapping
+class LogAktivitasExport implements FromCollection
 {
     protected $tanggal;
     protected $role;
@@ -20,7 +18,7 @@ class LogAktivitasExport implements FromCollection, WithHeadings, WithMapping
 
     public function collection()
     {
-        return AktivitasLog::with('user')
+        $data = AktivitasLog::with('user')
             ->when($this->tanggal, function($query) {
                 return $query->whereDate('created_at', $this->tanggal);
             })
@@ -28,35 +26,23 @@ class LogAktivitasExport implements FromCollection, WithHeadings, WithMapping
                 return $query->where('role', $this->role);
             })
             ->latest()
-            ->get();
-    }
-
-    public function headings(): array
-    {
-        return [
-            'No',
-            'Waktu',
-            'User',
-            'Role',
-            'Aktivitas',
-            'Keterangan',
-            'IP Address'
+            ->get()
+            ->map(function($item, $index) {
+                return [
+                    $index + 1,
+                    $item->created_at->format('d/m/Y H:i:s'),
+                    $item->nama_user,
+                    ucfirst($item->role),
+                    str_replace('_', ' ', ucfirst($item->aktivitas)),
+                    $item->keterangan,
+                    $item->ip_address
+                ];
+            });
+        
+        $header = [
+            ['No', 'Waktu', 'User', 'Role', 'Aktivitas', 'Keterangan', 'IP Address']
         ];
-    }
-
-    public function map($log): array
-    {
-        static $no = 0;
-        $no++;
-
-        return [
-            $no,
-            $log->created_at->format('d/m/Y H:i:s'),
-            $log->nama_user,
-            ucfirst($log->role),
-            str_replace('_', ' ', ucfirst($log->aktivitas)),
-            $log->keterangan,
-            $log->ip_address
-        ];
+        
+        return collect($header)->concat($data);
     }
 }

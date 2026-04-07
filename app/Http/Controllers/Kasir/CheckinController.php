@@ -24,7 +24,6 @@ class CheckinController extends Controller
         $kapasitas = 50;
         $sisaKapasitas = $kapasitas - $memberAktifSekarang;
         
-        // Ambil semua member
         $members = Member::all();
         $semuaMember = [];
         $totalAktif = 0;

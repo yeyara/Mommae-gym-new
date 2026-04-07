@@ -33,11 +33,6 @@
                 style="background: linear-gradient(135deg, #3b82f6, #2563eb); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
             Filter
         </button>
-        
-        <button onclick="exportMember()" 
-                style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
-            Export Excel/PDF
-        </button>
     </div>
     
     <div class="overflow-x-auto">
@@ -50,7 +45,7 @@
                     <th style="padding: 16px 16px;">Paket Terakhir</th>
                     <th style="padding: 16px 16px;">Masa Aktif</th>
                     <th style="padding: 16px 16px;">Status</th>
-                </tr>
+                   ·
             </thead>
             <tbody id="memberTable">
                 @foreach($semuaMember as $index => $member)
@@ -78,8 +73,8 @@
 <div style="background: white; border-radius: 20px; padding: 24px; box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1); border: 1px solid #f0f0f0;">
     <h2 class="text-xl font-bold text-gray-800 mb-4">Transaksi Membership</h2>
     
-    <!-- Filter -->
-    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px;">
+    <!-- Filter & Export -->
+    <div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 20px; align-items: flex-end;">
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 8px 14px; display: flex; align-items: center; gap: 8px;">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="1.8">
                 <path d="M8 2v4m8-4v4M3 10h18M5 4h14a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V6a2 2 0 012-2z"/>
@@ -92,10 +87,26 @@
             Filter
         </button>
         
-        <button onclick="exportTransaksi()" 
-                style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
-            Export Excel/PDF
-        </button>
+        <!-- TOMBOL EXPORT EXCEL & PDF -->
+        <div style="display: flex; gap: 10px;">
+            <form method="POST" action="{{ route('owner.laporan.member.export.excel') }}" style="display: inline;">
+                @csrf
+                <input type="hidden" name="tanggal" value="{{ request('tanggal') }}">
+                <button type="submit" 
+                        style="background: linear-gradient(135deg, #10b981, #059669); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
+                    Export Excel
+                </button>
+            </form>
+            
+            <form method="POST" action="{{ route('owner.laporan.member.export.pdf') }}" style="display: inline;">
+                @csrf
+                <input type="hidden" name="tanggal" value="{{ request('tanggal') }}">
+                <button type="submit" 
+                        style="background: linear-gradient(135deg, #ef4444, #dc2626); color: white; border: none; border-radius: 10px; padding: 8px 18px; cursor: pointer;">
+                    Export PDF
+                </button>
+            </form>
+        </div>
     </div>
     
     <div class="overflow-x-auto">
@@ -109,7 +120,7 @@
                     <th style="padding: 16px 16px;">Total</th>
                     <th style="padding: 16px 16px;">Kasir</th>
                     <th style="padding: 16px 16px;">Aksi</th>
-                </tr>
+                   ·
             </thead>
             <tbody id="transaksiTable">
                 @foreach($transaksiMembership as $index => $trans)
@@ -157,9 +168,6 @@
         else url.searchParams.delete('tanggal');
         window.location.href = url.toString();
     }
-    
-    function exportMember() { alert('Export member akan segera hadir'); }
-    function exportTransaksi() { alert('Export transaksi akan segera hadir'); }
     
     function detailTransaksi(id) {
         fetch('/owner/laporan/member/detail/' + id)

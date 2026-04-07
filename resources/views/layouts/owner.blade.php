@@ -124,7 +124,7 @@
                 <i class="bi bi-check-circle"></i><span>Laporan Check-in</span>
             </a>
             <a href="{{ route('owner.laporan.user') }}" class="menu-item {{ request()->routeIs('owner.laporan.user*') ? 'active' : '' }}">
-                <i class="bi bi-people"></i><span>Laporan User</span>
+                <i class="bi bi-people"></i><span>Log Aktivitas</span>
             </a>
         </div>
 
